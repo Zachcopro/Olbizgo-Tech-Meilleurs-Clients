@@ -38,6 +38,7 @@ Solution complète, autonome et déployable sans base de données externe permet
 
 - **Node.js 20.19+ / 22 LTS / 24 LTS** (recommandé : **Node.js 22 LTS** ou **24 LTS**) et `npm`.
 - Le fichier d'export `[OlbizTech]_transactions.csv` placé à la racine du projet (ou renseigné via la variable d'environnement `TRANSACTIONS_CSV_PATH`).
+- *Note packaging :* `"overrides": { "rollup": "4.70.0" }` est épinglé dans `package.json` pour contourner un bug de résolution des binaires optionnels natifs de Rollup sous npm 11, garantissant un `npm ci` reproductible sur Linux (x64) et Windows.
 
 ---
 

@@ -10,7 +10,7 @@ dist/
 .superpowers/
 
 # Large local CSV datasets (keep at project root or set TRANSACTIONS_CSV_PATH)
-/[OlbizTech]_transactions.csv
+/[[]OlbizTech[]]_transactions.csv
 /gateway_payer.csv
 
 # Environment & OS files
