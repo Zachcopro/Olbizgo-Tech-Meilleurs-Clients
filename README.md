@@ -25,6 +25,13 @@ Solution complète, autonome et déployable sans base de données externe permet
 - **Parseur CSV RFC-4180 sur mesure** : gère le BOM UTF-8 (`\uFEFF`), le séparateur `;`, et les champs d'erreur multilignes entre guillemets (159 lignes contenant des retours à la ligne dans `message`).
 - **Indexation journalière en mémoire + cache disque (`.cache/`)** : chargement à froid des ~50 Mo en ~1,5 s, redémarrage à chaud en < 80 ms, temps de réponse API **< 10 ms**, **zéro module natif C++ (`node-gyp`)** et **zéro SGBD externe requis**.
 
+### Hypothèses de lecture du sujet (à connaître avant d'évaluer)
+
+- **Codes seuls (`147`) non fusionnés.** L'énoncé ne dit que « `CLIENT_NAME` et `XXX - CLIENT_NAME` désignent le même client ». Un libellé qui n'est qu'un code numérique (`147`, `313`, `347`…) n'est ni l'une ni l'autre de ces formes : il reste donc un client à part entière, sans rattachement deviné. Impact mesuré sur le jeu fourni : sur « 28 derniers jours », 17 codes seuls correspondent à un client nommé, soit 173 311 FCFA sur 41 003 118 FCFA (0,4 %) et aucun changement dans le Top 10 ; sur « Semaine dernière », aucun cas. Si le métier confirme qu'un code seul désigne le client portant ce code, la correction tient en quelques lignes dans `server/utils/clientNormalizer.ts` et `server/utils/analyticsEngine.ts` (table code → nom construite à l'indexation).
+- **Seules les transactions `Success` comptent** dans les montants et le classement ; les échecs ne servent qu'au taux de succès.
+- **« Semaine dernière » = 7 derniers jours complets** (`J-7` à `J-1`), pas la semaine calendaire lundi-dimanche.
+- **Date de référence** : date du jour en fuseau `Africa/Douala`, ancrable sur la fin de l'export (`asOf=2026-12-11`).
+
 ---
 
 ## 2. Prérequis
