@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { AlertCircle, Database, RefreshCw } from 'lucide-vue-next'
+import { AlertCircle, BarChart3, Database, RefreshCw } from 'lucide-vue-next'
 import { formatDateFr } from '#shared/utils/formatters'
 
 const {
@@ -42,18 +42,16 @@ const isLoading = computed(() => status.value === 'pending')
     <header class="border-b border-slate-200/90 bg-white">
       <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-950 font-mono text-sm font-bold tracking-tight text-emerald-400">
-            ik
+          <div
+            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-emerald-400 shadow-xs"
+            aria-hidden="true"
+          >
+            <BarChart3 class="h-5 w-5" />
           </div>
           <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-lg font-bold tracking-tight text-slate-950 sm:text-xl">
-                OlbizTech · Meilleurs Clients
-              </h1>
-              <span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                Paiements validés
-              </span>
-            </div>
+            <h1 class="text-lg font-bold tracking-tight text-slate-950 sm:text-xl">
+              OlbizTech · Meilleurs Clients
+            </h1>
             <p class="text-xs text-slate-500">
               Suivi consolidé des encaissements Mobile Money par client
             </p>
@@ -152,11 +150,11 @@ const isLoading = computed(() => status.value === 'pending')
 
     <footer class="mt-8 border-t border-slate-200/80 bg-white py-4">
       <div class="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <p>
-          OlbizTech Analytics · Consolidation des paiements Mobile Money
+        <p class="font-medium text-slate-600">
+          OlbizTech · Consolidation des encaissements Mobile Money
         </p>
-        <p class="font-mono">
-          Paiements validés uniquement (Success) · Devise : FCFA (XAF)
+        <p class="font-mono text-[11px] sm:text-xs">
+          Paiements validés uniquement · Devise : FCFA (XAF) · Africa/Douala
         </p>
       </div>
     </footer>

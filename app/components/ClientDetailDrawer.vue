@@ -144,6 +144,13 @@ function labelShare(amount: number, total: number): number {
                   <ShieldCheck class="h-4 w-4 text-emerald-700" />
                   {{ formatPercent(detail.client.successRate) }}
                 </p>
+                <p class="mt-0.5 text-[11px] text-slate-500 tabular-figures">
+                  {{
+                    detail.client.failedCount > 0
+                      ? `${formatNumberFr(detail.client.failedCount)} échec(s) exclu(s)`
+                      : 'Aucun échec sur la période'
+                  }}
+                </p>
               </div>
             </div>
 
