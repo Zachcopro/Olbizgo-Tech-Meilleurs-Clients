@@ -1,4 +1,4 @@
-# OlbizTech · Top Clients Analytics (Nuxt 4 + Nitro API)
+# Olbizgo Tech · Top Clients Analytics (Nuxt 4 + Nitro API)
 
 Solution complète, autonome et déployable sans base de données externe permettant d'identifier, classer et auditer les **meilleurs clients** à partir d'un export de transactions Mobile Money (`[OlbizTech]_transactions.csv`).
 

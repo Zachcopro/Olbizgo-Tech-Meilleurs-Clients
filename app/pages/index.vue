@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { AlertCircle, BarChart3, Database, RefreshCw } from 'lucide-vue-next'
+import { AlertCircle, Database, RefreshCw } from 'lucide-vue-next'
 import { formatDateFr } from '#shared/utils/formatters'
 
 const {
@@ -42,15 +42,16 @@ const isLoading = computed(() => status.value === 'pending')
     <header class="border-b border-slate-200/90 bg-white">
       <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <div class="flex items-center gap-3">
-          <div
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-emerald-400 shadow-xs"
-            aria-hidden="true"
+          <img
+            src="/favicon.svg"
+            alt=""
+            width="40"
+            height="40"
+            class="h-10 w-10 shrink-0 rounded-xl shadow-xs"
           >
-            <BarChart3 class="h-5 w-5" />
-          </div>
           <div>
             <h1 class="text-lg font-bold tracking-tight text-slate-950 sm:text-xl">
-              OlbizTech · Meilleurs Clients
+              Olbizgo Tech · Meilleurs Clients
             </h1>
             <p class="text-xs text-slate-500">
               Suivi consolidé des encaissements Mobile Money par client
@@ -151,7 +152,7 @@ const isLoading = computed(() => status.value === 'pending')
     <footer class="mt-8 border-t border-slate-200/80 bg-white py-4">
       <div class="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <p class="font-medium text-slate-600">
-          OlbizTech · Consolidation des encaissements Mobile Money
+          Olbizgo Tech · Consolidation des encaissements Mobile Money
         </p>
         <p class="font-mono text-[11px] sm:text-xs">
           Paiements validés uniquement · Devise : FCFA (XAF) · Africa/Douala

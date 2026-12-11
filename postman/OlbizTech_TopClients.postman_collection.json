@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "9f8c2a14-7e11-4d3b-9c08-2b6e5f41a901",
-    "name": "OlbizTech · Top Clients Analytics API (ikwen)",
+    "name": "Olbizgo Tech · Top Clients Analytics API (ikwen)",
     "description": "Collection Postman complète pour l'API REST Nuxt 4 / Nitro d'identification des meilleurs clients sur une période donnée.\n\nFonctionnalités testées :\n- Fusion automatique de « CLIENT_NAME » et « XXX - CLIENT_NAME »\n- Sélecteurs de périodes : today, yesterday, last_week (hors jour courant), last_28_days (hors jour courant), custom\n- Filtres par opérateur (orange-money, mtn-momo), tri, recherche, pagination et export CSV.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },

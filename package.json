@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "API REST & Dashboard analytique Nuxt 4 d'identification des meilleurs clients (OlbizTech / ikwen)",
+  "description": "API REST & Dashboard analytique Nuxt 4 d'identification des meilleurs clients (Olbizgo Tech / ikwen)",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",

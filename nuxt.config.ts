@@ -10,13 +10,16 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },
-      title: 'ikwen · Top Clients Analytics — OlbizTech',
+      title: 'Olbizgo Tech · Meilleurs Clients',
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+      ],
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
-          content: 'Tableau de bord analytique et API REST d’identification des meilleurs clients sur une période donnée.',
+          content: 'Tableau de bord analytique et API REST d’identification des meilleurs clients Olbizgo Tech sur une période donnée.',
         },
       ],
     },
