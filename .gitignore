@@ -1,0 +1,21 @@
+# Dependencies & build outputs
+node_modules/
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist/
+
+# Local execution scratch
+.superpowers/
+
+# Large local CSV datasets (keep at project root or set TRANSACTIONS_CSV_PATH)
+/[OlbizTech]_transactions.csv
+/gateway_payer.csv
+
+# Environment & OS files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

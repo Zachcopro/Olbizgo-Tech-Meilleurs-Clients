@@ -1,0 +1,36 @@
+{
+  "name": "ikwen-top-clients-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API REST & Dashboard analytique Nuxt 4 d'identification des meilleurs clients (OlbizTech / ikwen)",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "start": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "lucide-vue-next": "^0.511.0",
+    "nuxt": "^4.0.0",
+    "tailwindcss": "^4.1.0",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  },
+  "overrides": {
+    "rollup": "4.70.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
