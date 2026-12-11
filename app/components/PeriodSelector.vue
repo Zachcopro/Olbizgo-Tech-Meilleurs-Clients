@@ -54,14 +54,14 @@ const showExportAnchorBanner = computed(() => {
     aria-label="Sélecteur de période d'analyse"
     class="panel-card rounded-xl p-4 sm:p-5"
   >
-    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Périodes prédéfinies">
         <button
           v-for="item in presets"
           :key="item.id"
           type="button"
           :aria-pressed="activePreset === item.id"
-          class="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 cursor-pointer"
+          class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 cursor-pointer"
           :class="
             activePreset === item.id
               ? 'bg-slate-900 text-white shadow-xs'
@@ -87,13 +87,13 @@ const showExportAnchorBanner = computed(() => {
 
       <div
         v-if="resolvedPeriod"
-        class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600"
+        class="flex flex-wrap items-center gap-2 text-xs text-slate-600"
       >
-        <span class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-medium text-slate-800">
+        <span class="inline-flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 font-medium text-slate-800">
           <Clock class="h-3.5 w-3.5 text-emerald-700 shrink-0" />
-          <span class="tabular-figures">{{ formattedActiveRange }}</span>
+          <span class="tabular-figures whitespace-nowrap">{{ formattedActiveRange }}</span>
           <span v-if="dayCountLabel" class="text-slate-400">·</span>
-          <span v-if="dayCountLabel" class="text-slate-600">{{ dayCountLabel }}</span>
+          <span v-if="dayCountLabel" class="text-slate-600 whitespace-nowrap">{{ dayCountLabel }}</span>
         </span>
 
         <span

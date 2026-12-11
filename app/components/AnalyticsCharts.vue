@@ -49,6 +49,17 @@ const peakDay = computed<DailyPoint | null>(() => {
   return best.amount > 0 ? best : null
 })
 
+const dailyAverageAmount = computed(() => {
+  if (props.dailySeries.length === 0) return 0
+  const total = props.dailySeries.reduce((sum, pt) => sum + pt.amount, 0)
+  return Math.round(total / props.dailySeries.length)
+})
+
+const averageLineHeightPercent = computed(() => {
+  if (!dailyAverageAmount.value || !maxDailyAmount.value) return 0
+  return Math.min(98, Math.max(4, Math.round((dailyAverageAmount.value / maxDailyAmount.value) * 100)))
+})
+
 const inspectedDayIndex = shallowRef<number | null>(null)
 
 watch(
@@ -83,7 +94,7 @@ const activeDay = computed<DailyPoint | null>(() => {
             Cliquez sur un client pour auditer ses libellés fusionnés et ses transactions.
           </p>
         </div>
-        <span class="rounded-md bg-slate-100 px-2 py-1 font-mono text-[11px] font-medium text-slate-600">
+        <span class="shrink-0 whitespace-nowrap rounded-md bg-slate-100 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-600">
           {{ sortBy === 'transactions' ? 'Par volume de tx' : 'Par volume FCFA' }}
         </span>
       </div>
@@ -155,7 +166,7 @@ const activeDay = computed<DailyPoint | null>(() => {
       </ul>
     </article>
 
-    <article class="panel-card rounded-xl p-4 sm:p-5 lg:col-span-5 flex flex-col justify-between">
+    <article class="panel-card rounded-xl p-4 sm:p-5 lg:col-span-5 flex flex-col">
       <div>
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -167,7 +178,7 @@ const activeDay = computed<DailyPoint | null>(() => {
               {{
                 dailySeries.length <= 1
                   ? 'Synthèse de la journée sélectionnée'
-                  : 'Survolez une barre pour inspecter la journée'
+                  : 'Survolez ou touchez une barre pour inspecter la journée'
               }}
             </p>
           </div>
@@ -175,23 +186,28 @@ const activeDay = computed<DailyPoint | null>(() => {
 
         <div
           v-if="activeDay"
-          class="mt-4 rounded-lg border border-slate-200/80 bg-slate-50/90 p-3 tabular-figures"
+          class="mt-4 rounded-lg border border-slate-200/80 bg-slate-50/90 p-3.5 tabular-figures"
         >
           <div class="flex items-center justify-between text-xs text-slate-500">
             <span class="font-mono font-medium text-slate-700">{{ formatDateFr(activeDay.date) }}</span>
             <span>{{ formatNumberFr(activeDay.transactions) }} paiement(s)</span>
           </div>
-          <p class="mt-1 text-lg font-bold text-slate-950">
-            {{ formatCurrencyFCFA(activeDay.amount) }}
-          </p>
+          <div class="mt-1 flex flex-wrap items-baseline justify-between gap-2">
+            <p class="text-lg font-bold text-slate-950">
+              {{ formatCurrencyFCFA(activeDay.amount) }}
+            </p>
+            <p v-if="dailySeries.length > 1" class="text-xs text-slate-500">
+              Moy. période : <span class="font-semibold text-slate-700">{{ formatCompactFCFA(dailyAverageAmount) }}/j</span>
+            </p>
+          </div>
         </div>
       </div>
 
-      <div v-if="dailySeries.length === 0" class="py-12 text-center text-sm text-slate-500">
+      <div v-if="dailySeries.length === 0" class="flex-1 flex items-center justify-center py-12 text-center text-sm text-slate-500">
         Aucune donnée journalière.
       </div>
 
-      <div v-else-if="dailySeries.length === 1" class="mt-4 rounded-lg border border-dashed border-slate-200 p-5 text-center">
+      <div v-else-if="dailySeries.length === 1" class="mt-4 flex-1 flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 p-6 text-center">
         <p class="text-xs font-medium uppercase tracking-wider text-slate-500">
           Fenêtre d’un seul jour calendaire
         </p>
@@ -203,20 +219,26 @@ const activeDay = computed<DailyPoint | null>(() => {
         </p>
       </div>
 
-      <div v-else class="mt-5">
+      <div v-else class="mt-5 flex-1 flex flex-col justify-end">
         <div
-          class="flex h-44 items-end gap-1 border-b border-slate-200 pb-1"
+          class="relative flex min-h-48 lg:min-h-64 flex-1 items-end gap-1 border-b border-slate-200 pb-1 pt-4"
           role="img"
           aria-label="Histogramme journalier du chiffre d'affaires"
         >
+          <div
+            v-if="averageLineHeightPercent > 0"
+            class="pointer-events-none absolute inset-x-0 border-t border-dashed border-slate-300"
+            :style="{ bottom: `${averageLineHeightPercent}%` }"
+          />
           <button
             v-for="(pt, idx) in dailySeries"
             :key="pt.date"
             type="button"
-            class="group relative flex h-full flex-1 items-end focus:outline-none cursor-pointer"
+            class="group relative z-10 flex h-full flex-1 items-end focus:outline-none cursor-pointer"
             :aria-label="`${formatDateFr(pt.date)} : ${formatCurrencyFCFA(pt.amount)}`"
             @mouseenter="inspectedDayIndex = idx"
             @focus="inspectedDayIndex = idx"
+            @click="inspectedDayIndex = idx"
           >
             <span
               class="w-full rounded-t transition-colors"
@@ -234,7 +256,7 @@ const activeDay = computed<DailyPoint | null>(() => {
           </button>
         </div>
 
-        <div class="mt-2 flex items-center justify-between font-mono text-[11px] text-slate-500">
+        <div class="mt-2.5 flex items-center justify-between font-mono text-[11px] text-slate-500">
           <span>{{ formatDateFr(dailySeries[0].date) }}</span>
           <span v-if="peakDay" class="text-emerald-800 font-medium">
             Pic : {{ formatDateFr(peakDay.date) }}

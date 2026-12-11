@@ -71,7 +71,7 @@ function mtnRatio(client: ClientRankingItem): number {
             Classement consolidé des clients
           </h2>
           <p class="mt-0.5 text-xs text-slate-500">
-            Les libellés <span class="font-mono text-slate-700">CLIENT_NAME</span> et <span class="font-mono text-slate-700">XXX - CLIENT_NAME</span> sont fusionnés automatiquement.
+            Regroupement automatique des comptes avec ou sans préfixe numérique d’identification.
           </p>
         </div>
 
@@ -171,7 +171,7 @@ function mtnRatio(client: ClientRankingItem): number {
               <th scope="col" class="px-3 py-3 text-right">Montant encaissé</th>
               <th scope="col" class="px-3 py-3 text-right">Paiements</th>
               <th scope="col" class="px-3 py-3 text-right">Part CA</th>
-              <th scope="col" class="px-3 py-3 w-44">Opérateurs (OM / MTN)</th>
+              <th scope="col" class="px-3 py-3 w-44 whitespace-nowrap">Opérateurs</th>
               <th scope="col" class="py-3 pl-3 pr-5 text-right">Dernier paiement</th>
             </tr>
           </thead>
@@ -233,7 +233,10 @@ function mtnRatio(client: ClientRankingItem): number {
               <td class="px-3 py-3.5 text-right tabular-figures">
                 <span class="font-semibold text-slate-900">{{ formatNumberFr(client.transactionCount) }}</span>
                 <span class="block text-[11px] text-slate-500">
-                  Moy. {{ formatCompactFCFA(client.averageAmount) }}
+                  Moy. {{ formatCompactFCFA(client.averageAmount) }} ·
+                  <span :class="client.successRate >= 80 ? 'text-emerald-700 font-medium' : 'text-amber-700 font-medium'">
+                    {{ formatPercent(client.successRate) }} OK
+                  </span>
                 </span>
               </td>
 
@@ -313,7 +316,10 @@ function mtnRatio(client: ClientRankingItem): number {
                 {{ formatCurrencyFCFA(client.totalAmount) }}
               </p>
               <p class="text-xs text-slate-500">
-                {{ formatNumberFr(client.transactionCount) }} tx · {{ formatPercent(client.sharePercent) }}
+                {{ formatNumberFr(client.transactionCount) }} tx · {{ formatPercent(client.sharePercent) }} ·
+                <span :class="client.successRate >= 80 ? 'text-emerald-700 font-medium' : 'text-amber-700 font-medium'">
+                  {{ formatPercent(client.successRate) }} OK
+                </span>
               </p>
             </div>
           </div>

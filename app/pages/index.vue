@@ -55,7 +55,7 @@ const isLoading = computed(() => status.value === 'pending')
               </span>
             </div>
             <p class="text-xs text-slate-500">
-              Analyse consolidée des encaissements Mobile Money et déduplication <span class="font-mono text-slate-700">XXX - CLIENT_NAME</span>
+              Suivi consolidé des encaissements Mobile Money par client
             </p>
           </div>
         </div>
@@ -114,44 +114,49 @@ const isLoading = computed(() => status.value === 'pending')
       </div>
 
       <template v-if="data">
-        <KpiSummaryGrid
-          :summary="data.summary"
-          :day-count="data.period.dayCount"
-        />
+        <div
+          class="flex flex-col gap-5 transition-opacity duration-150"
+          :class="{ 'opacity-65': isLoading }"
+        >
+          <KpiSummaryGrid
+            :summary="data.summary"
+            :day-count="data.period.dayCount"
+          />
 
-        <AnalyticsCharts
-          :clients="data.clients"
-          :daily-series="data.summary.dailySeries"
-          :sort-by="sortBy"
-          @inspect-client="openClientDetail"
-        />
+          <AnalyticsCharts
+            :clients="data.clients"
+            :daily-series="data.summary.dailySeries"
+            :sort-by="sortBy"
+            @inspect-client="openClientDetail"
+          />
 
-        <TopClientsTable
-          v-model:search="searchInput"
-          :clients="data.clients"
-          :sort-by="sortBy"
-          :wallet="wallet"
-          :limit="limit"
-          :offset="offset"
-          :total="data.pagination.total"
-          :export-csv-url="exportCsvUrl"
-          :loading="isLoading"
-          @change-sort="setSortBy"
-          @change-wallet="setWallet"
-          @change-limit="setLimit"
-          @change-offset="setPageOffset"
-          @inspect-client="openClientDetail"
-        />
+          <TopClientsTable
+            v-model:search="searchInput"
+            :clients="data.clients"
+            :sort-by="sortBy"
+            :wallet="wallet"
+            :limit="limit"
+            :offset="offset"
+            :total="data.pagination.total"
+            :export-csv-url="exportCsvUrl"
+            :loading="isLoading"
+            @change-sort="setSortBy"
+            @change-wallet="setWallet"
+            @change-limit="setLimit"
+            @change-offset="setPageOffset"
+            @inspect-client="openClientDetail"
+          />
+        </div>
       </template>
     </main>
 
     <footer class="mt-8 border-t border-slate-200/80 bg-white py-4">
       <div class="mx-auto flex max-w-7xl flex-col gap-1.5 px-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <p>
-          ikwen Technical Assessment · API REST <span class="font-mono text-slate-700">/api/top-clients</span> &amp; Dashboard Nuxt 4
+          OlbizTech Analytics · Consolidation des paiements Mobile Money
         </p>
         <p class="font-mono">
-          Statut filtré : Success uniquement · Devise : FCFA (XAF)
+          Paiements validés uniquement (Success) · Devise : FCFA (XAF)
         </p>
       </div>
     </footer>
