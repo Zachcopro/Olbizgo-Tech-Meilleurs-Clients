@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { Calendar, CheckCircle2, Clock, RotateCcw } from 'lucide-vue-next'
+import { Calendar, CheckCircle2, ChevronDown, Clock, RotateCcw } from 'lucide-vue-next'
 import type { PeriodPreset, ResolvedPeriod } from '#shared/types/analytics'
 import { formatDateFr, formatDateRangeFr } from '#shared/utils/formatters'
 
@@ -55,7 +55,34 @@ const showExportAnchorBanner = computed(() => {
     class="panel-card rounded-xl p-4 sm:p-5"
   >
     <div class="flex flex-col gap-3">
-      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Périodes prédéfinies">
+      <!-- Sélecteur compact sur mobile (< 640px) -->
+      <div class="sm:hidden">
+        <label for="mobile-period-select" class="sr-only">
+          Période d’analyse
+        </label>
+        <div class="relative">
+          <Calendar class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald-400" />
+          <select
+            id="mobile-period-select"
+            :value="activePreset"
+            class="w-full appearance-none rounded-lg border border-slate-300 bg-slate-900 py-2.5 pl-9 pr-9 text-sm font-semibold text-white shadow-xs focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/30 cursor-pointer"
+            @change="emit('selectPreset', ($event.target as HTMLSelectElement).value as PeriodPreset)"
+          >
+            <option
+              v-for="item in presets"
+              :key="item.id"
+              :value="item.id"
+              class="bg-white text-slate-900"
+            >
+              {{ item.shortHint ? `${item.label} (${item.shortHint})` : item.label }}
+            </option>
+          </select>
+          <ChevronDown class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-300" />
+        </div>
+      </div>
+
+      <!-- Boutons directs sur tablette & desktop (>= 640px) -->
+      <div class="hidden sm:flex flex-wrap items-center gap-1.5" role="group" aria-label="Périodes prédéfinies">
         <button
           v-for="item in presets"
           :key="item.id"
