@@ -25,8 +25,8 @@ export function resolveTransactionsCsvPath(): string {
   }
 
   const defaultCandidates = [
-    path.resolve(cwd, '[OlbizTech]_transactions.csv'),
     path.resolve(cwd, 'data', '[OlbizTech]_transactions.csv'),
+    path.resolve(cwd, '[OlbizTech]_transactions.csv'),
   ]
 
   for (const candidate of defaultCandidates) {
@@ -42,7 +42,7 @@ export function resolveTransactionsCsvPath(): string {
   }
 
   throw new Error(
-    'Aucun fichier d’export de transactions trouvé. Placez "[OlbizTech]_transactions.csv" à la racine du projet ou définissez TRANSACTIONS_CSV_PATH.',
+    'Aucun fichier d’export de transactions trouvé. Placez "[OlbizTech]_transactions.csv" dans "data/" (ou à la racine du projet), ou définissez TRANSACTIONS_CSV_PATH.',
   )
 }
 

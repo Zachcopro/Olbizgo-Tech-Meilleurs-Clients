@@ -37,7 +37,9 @@ Solution complète, autonome et déployable sans base de données externe permet
 ## 2. Prérequis
 
 - **Node.js 20.19+ / 22 LTS / 24 LTS** (recommandé : **Node.js 22 LTS** ou **24 LTS**) et `npm`.
-- Le fichier d'export `[OlbizTech]_transactions.csv` placé à la racine du projet (ou renseigné via la variable d'environnement `TRANSACTIONS_CSV_PATH`).
+- **Fichier CSV des transactions :**
+  - **Depuis l'archive ZIP livrée :** `data/[OlbizTech]_transactions.csv` est **déjà inclus**, vous pouvez passer directement à l'installation et au lancement.
+  - **Depuis un clone Git :** placez `[OlbizTech]_transactions.csv` dans `data/[OlbizTech]_transactions.csv` (ou à la racine du projet, ou via la variable d'environnement `TRANSACTIONS_CSV_PATH`).
 - *Note packaging :* `"overrides": { "rollup": "4.70.0" }` est épinglé dans `package.json` pour contourner un bug de résolution des binaires optionnels natifs de Rollup sous npm 11, garantissant un `npm ci` reproductible sur Linux (x64) et Windows.
 
 ---
@@ -59,15 +61,15 @@ node -v
 npm -v
 ```
 
-### Étape 2 — Préparer le projet et le fichier CSV
+### Étape 2 — Préparer le projet et vérifier le fichier CSV
 
 ```bash
-# Cloner ou extraire l'archive du projet
-cd ikwen-top-clients-analytics
+# Cloner le dépôt ou extraire l'archive ZIP, puis entrer dans le dossier
+cd olbizgo-tech-top-clients
 
-# Vérifier que le fichier CSV des transactions est présent à la racine
-# (ou exporter TRANSACTIONS_CSV_PATH=/chemin/absolu/vers/[OlbizTech]_transactions.csv)
-ls -lh "[OlbizTech]_transactions.csv"
+# Vérifier que le CSV est présent dans data/ (inclus par défaut dans le ZIP ; à copier si clone Git)
+# Ou exporter : export TRANSACTIONS_CSV_PATH=/chemin/absolu/vers/[OlbizTech]_transactions.csv
+ls -lh "data/[OlbizTech]_transactions.csv"
 ```
 
 ### Étape 3 — Installer les dépendances, exécuter les tests et compiler
@@ -121,7 +123,7 @@ npm.cmd -v
 
 ### Étape 2 — Placer le fichier CSV, compiler et démarrer
 
-Dans **PowerShell** (à la racine du projet contenant `[OlbizTech]_transactions.csv`) :
+Dans **PowerShell** (à la racine du projet contenant `data/[OlbizTech]_transactions.csv`) :
 
 ```powershell
 # 1. Installer les dépendances
@@ -162,7 +164,7 @@ Si Docker est disponible sur la machine cible, une seule commande suffit :
 docker compose up --build -d
 ```
 
-L'application monte `./[OlbizTech]_transactions.csv` en lecture seule et expose le port `3000` (`http://localhost:3000`).
+L'application monte `./data/[OlbizTech]_transactions.csv` en lecture seule et expose le port `3000` (`http://localhost:3000`).
 
 ---
 

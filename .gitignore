@@ -9,9 +9,13 @@ dist/
 # Local execution scratch
 .superpowers/
 
-# Large local CSV datasets (keep at project root or set TRANSACTIONS_CSV_PATH)
+# Large local CSV datasets (keep in data/ or project root, or set TRANSACTIONS_CSV_PATH)
+/data/*.csv
 /[[]OlbizTech[]]_transactions.csv
 /gateway_payer.csv
+
+# Generated delivery archives
+/*.zip
 
 # Environment & OS files
 .env

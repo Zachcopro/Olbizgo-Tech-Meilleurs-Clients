@@ -8,5 +8,5 @@ services:
       - PORT=3000
       - TRANSACTIONS_CSV_PATH=/app/data/[OlbizTech]_transactions.csv
     volumes:
-      - ./[OlbizTech]_transactions.csv:/app/data/[OlbizTech]_transactions.csv:ro
+      - ./data/[OlbizTech]_transactions.csv:/app/data/[OlbizTech]_transactions.csv:ro
     restart: unless-stopped
