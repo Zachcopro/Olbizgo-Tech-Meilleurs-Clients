@@ -1,0 +1,12 @@
+services:
+  top-clients-analytics:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000
+      - TRANSACTIONS_CSV_PATH=/app/data/[OlbizTech]_transactions.csv
+    volumes:
+      - ./[OlbizTech]_transactions.csv:/app/data/[OlbizTech]_transactions.csv:ro
+    restart: unless-stopped

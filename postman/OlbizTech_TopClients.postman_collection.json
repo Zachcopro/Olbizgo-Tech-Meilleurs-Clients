@@ -1,0 +1,361 @@
+{
+  "info": {
+    "_postman_id": "9f8c2a14-7e11-4d3b-9c08-2b6e5f41a901",
+    "name": "OlbizTech · Top Clients Analytics API (ikwen)",
+    "description": "Collection Postman complète pour l'API REST Nuxt 4 / Nitro d'identification des meilleurs clients sur une période donnée.\n\nFonctionnalités testées :\n- Fusion automatique de « CLIENT_NAME » et « XXX - CLIENT_NAME »\n- Sélecteurs de périodes : today, yesterday, last_week (hors jour courant), last_28_days (hors jour courant), custom\n- Filtres par opérateur (orange-money, mtn-momo), tri, recherche, pagination et export CSV.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "referenceDate",
+      "value": "2026-12-11",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - État du service & index CSV (/api/health)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut HTTP 200 OK', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Index CSV chargé avec transactions Success', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.status).to.eql('ok');",
+              "  pm.expect(json.totalRows).to.be.above(0);",
+              "  pm.expect(json.successRows).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "02 - Meilleurs clients · Aujourd'hui",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut HTTP 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Période Aujourd\\'hui = 1 jour incluant la date de référence', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.period.preset).to.eql('today');",
+              "  pm.expect(json.period.dayCount).to.eql(1);",
+              "  pm.expect(json.period.excludesToday).to.eql(false);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/top-clients?period=today&asOf={{referenceDate}}&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "top-clients"],
+          "query": [
+            { "key": "period", "value": "today" },
+            { "key": "asOf", "value": "{{referenceDate}}" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 - Meilleurs clients · Hier",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut HTTP 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Période Hier = veille calendaire', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.period.preset).to.eql('yesterday');",
+              "  pm.expect(json.period.dayCount).to.eql(1);",
+              "  pm.expect(json.period.excludesToday).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/top-clients?period=yesterday&asOf={{referenceDate}}&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "top-clients"],
+          "query": [
+            { "key": "period", "value": "yesterday" },
+            { "key": "asOf", "value": "{{referenceDate}}" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "04 - Meilleurs clients · Semaine dernière (hors journée en cours)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut HTTP 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Exclut strictement la journée en cours (7 jours J-7..J-1)', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.period.preset).to.eql('last_week');",
+              "  pm.expect(json.period.dayCount).to.eql(7);",
+              "  pm.expect(json.period.excludesToday).to.eql(true);",
+              "  pm.expect(json.period.endDate < json.period.referenceDate).to.eql(true);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/top-clients?period=last_week&asOf={{referenceDate}}&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "top-clients"],
+          "query": [
+            { "key": "period", "value": "last_week" },
+            { "key": "asOf", "value": "{{referenceDate}}" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "05 - Meilleurs clients · 28 derniers jours (hors journée en cours)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut HTTP 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Exclut la journée en cours (28 jours) et trie par montant décroissant', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.period.preset).to.eql('last_28_days');",
+              "  pm.expect(json.period.dayCount).to.eql(28);",
+              "  pm.expect(json.period.excludesToday).to.eql(true);",
+              "  pm.expect(json.period.endDate < json.period.referenceDate).to.eql(true);",
+              "  if (json.clients.length >= 2) {",
+              "    pm.expect(json.clients[0].totalAmount).to.be.at.least(json.clients[1].totalAmount);",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/top-clients?period=last_28_days&asOf={{referenceDate}}&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "top-clients"],
+          "query": [
+            { "key": "period", "value": "last_28_days" },
+            { "key": "asOf", "value": "{{referenceDate}}" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "06 - Plage calendaire personnalisée & Fusion CLIENT_NAME + XXX - CLIENT_NAME",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut HTTP 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Vérifie la fusion effective de CLIENT_NAME et XXX - CLIENT_NAME', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.period.preset).to.eql('custom');",
+              "  pm.expect(json.period.startDate).to.eql('2026-11-20');",
+              "  pm.expect(json.period.endDate).to.eql('2026-11-30');",
+              "  const merged = json.clients.find(c => c.rawLabels.length > 1);",
+              "  pm.expect(merged).to.not.be.undefined;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/top-clients?period=custom&startDate=2026-11-20&endDate=2026-11-30&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "top-clients"],
+          "query": [
+            { "key": "period", "value": "custom" },
+            { "key": "startDate", "value": "2026-11-20" },
+            { "key": "endDate", "value": "2026-11-30" },
+            { "key": "limit", "value": "20" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "07 - Recherche, filtre opérateur MTN MoMo & tri par transactions",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut HTTP 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Retourne DINOSAT filtré sur MTN MoMo', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.clients.length).to.be.above(0);",
+              "  pm.expect(json.clients[0].clientName).to.eql('DINOSAT');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/top-clients?period=last_28_days&asOf={{referenceDate}}&wallet=mtn-momo&sortBy=transactions&search=DINOSAT&limit=10",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "top-clients"],
+          "query": [
+            { "key": "period", "value": "last_28_days" },
+            { "key": "asOf", "value": "{{referenceDate}}" },
+            { "key": "wallet", "value": "mtn-momo" },
+            { "key": "sortBy", "value": "transactions" },
+            { "key": "search", "value": "DINOSAT" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "08 - Détail consolidé d'un client (/api/clients/DINOSAT)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut HTTP 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Contient la ventilation entre DINOSAT et 68 - DINOSAT', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.client.clientName).to.eql('DINOSAT');",
+              "  pm.expect(json.client.labelBreakdown.length).to.eql(2);",
+              "  pm.expect(json.recentTransactions).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/clients/DINOSAT?period=custom&startDate=2026-11-20&endDate=2026-11-30",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "clients", "DINOSAT"],
+          "query": [
+            { "key": "period", "value": "custom" },
+            { "key": "startDate", "value": "2026-11-20" },
+            { "key": "endDate", "value": "2026-11-30" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "09 - Export CSV du classement (/api/top-clients/export)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Statut HTTP 200 et type text/csv', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/top-clients/export?period=last_week&asOf={{referenceDate}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "top-clients", "export"],
+          "query": [
+            { "key": "period", "value": "last_week" },
+            { "key": "asOf", "value": "{{referenceDate}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "10 - Validation erreur 400 · Plage calendaire inversée",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Retourne HTTP 400 Bad Request sur plage invalide', function () {",
+              "  pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/top-clients?period=custom&startDate=2026-12-10&endDate=2026-12-01",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "top-clients"],
+          "query": [
+            { "key": "period", "value": "custom" },
+            { "key": "startDate", "value": "2026-12-10" },
+            { "key": "endDate", "value": "2026-12-01" }
+          ]
+        }
+      }
+    }
+  ]
+}
