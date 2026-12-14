@@ -37,9 +37,7 @@ Solution complète, autonome et déployable sans base de données externe permet
 ## 2. Prérequis
 
 - **Node.js 20.19+ / 22 LTS / 24 LTS** (recommandé : **Node.js 22 LTS** ou **24 LTS**) et `npm`.
-- **Fichier CSV des transactions :**
-  - **Depuis l'archive ZIP livrée :** `data/[OlbizTech]_transactions.csv` est **déjà inclus**, vous pouvez passer directement à l'installation et au lancement.
-  - **Depuis un clone Git :** placez `[OlbizTech]_transactions.csv` dans `data/[OlbizTech]_transactions.csv` (ou à la racine du projet, ou via la variable d'environnement `TRANSACTIONS_CSV_PATH`).
+- **Fichier CSV des transactions :** `data/[OlbizTech]_transactions.csv` est **déjà inclus dans le dépôt** (`data/gateway_payer.csv` l'accompagne) — aucune copie manuelle n'est nécessaire après un `git clone` ou un *Download ZIP* (vous pouvez aussi pointer un autre export via `TRANSACTIONS_CSV_PATH`).
 - *Note packaging :* `"overrides": { "rollup": "4.70.0" }` est épinglé dans `package.json` pour contourner un bug de résolution des binaires optionnels natifs de Rollup sous npm 11, garantissant un `npm ci` reproductible sur Linux (x64) et Windows.
 
 ---
@@ -61,14 +59,14 @@ node -v
 npm -v
 ```
 
-### Étape 2 — Préparer le projet et vérifier le fichier CSV
+### Étape 2 — Récupérer le dépôt et vérifier le jeu de données
 
 ```bash
-# Cloner le dépôt ou extraire l'archive ZIP, puis entrer dans le dossier
-cd olbizgo-tech-top-clients
+# Cloner le dépôt (ou extraire l'archive ZIP GitHub), puis entrer dans le dossier
+git clone https://github.com/Zachcopro/Olbizgo-Tech-Meilleurs-Clients.git
+cd Olbizgo-Tech-Meilleurs-Clients
 
-# Vérifier que le CSV est présent dans data/ (inclus par défaut dans le ZIP ; à copier si clone Git)
-# Ou exporter : export TRANSACTIONS_CSV_PATH=/chemin/absolu/vers/[OlbizTech]_transactions.csv
+# Vérifier que le CSV inclus dans data/ est bien présent
 ls -lh "data/[OlbizTech]_transactions.csv"
 ```
 

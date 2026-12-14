@@ -9,8 +9,7 @@ dist/
 # Local execution scratch
 .superpowers/
 
-# Large local CSV datasets (keep in data/ or project root, or set TRANSACTIONS_CSV_PATH)
-/data/*.csv
+# Ignore duplicate CSVs placed at project root (tracked datasets live in data/)
 /[[]OlbizTech[]]_transactions.csv
 /gateway_payer.csv
 

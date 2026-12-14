@@ -1,0 +1,2 @@
+# Preserve exact bytes (BOM, CRLF, and embedded LF in quoted error cells) across OSes
+*.csv binary
